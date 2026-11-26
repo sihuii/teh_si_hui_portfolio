@@ -36,6 +36,16 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach((item) => item.classList.add("visible"));
 }
 
+// Add a loaded class for a subtle image entrance and report missing image paths.
+document.querySelectorAll(".profile-photo, .network-project-image img").forEach((img) => {
+  img.addEventListener("load", () => img.classList.add("image-loaded"));
+  img.addEventListener("error", () => {
+    console.warn(`Portfolio image could not be loaded: ${img.getAttribute("src")}`);
+    img.closest(".profile-photo-frame, .network-project-image")?.classList.add("image-missing");
+  });
+  if (img.complete && img.naturalWidth > 0) img.classList.add("image-loaded");
+});
+
 // Keep the footer year up to date.
 const yearNow = document.querySelector("#yearNow");
 if (yearNow) yearNow.textContent = new Date().getFullYear();
