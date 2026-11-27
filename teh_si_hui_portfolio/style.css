@@ -483,3 +483,12 @@ h1 span, h2 span { color: var(--green); text-shadow: 0 0 28px #b6ff4a26; }
 .personal-photo-card figcaption span { color: var(--green); font: 700 10px var(--heading); margin-right: 7px; }
 @media (max-width: 800px) { .about-personal { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .about-personal { padding: 20px; } .personal-photos { grid-template-columns: 1fr; } .personal-photo-card img { height: 210px; } }
+
+/* Additional project cards */
+#projects .network-project { margin-bottom: 25px; }
+.network-project-image { display: flex; align-items: center; justify-content: center; min-height: 250px; }
+.network-project-image img { width: 100%; height: 280px; min-height: 0; object-fit: contain; }
+@media (max-width: 700px) {
+  .network-project-image { min-height: 190px; }
+  .network-project-image img { height: 200px; }
+}
