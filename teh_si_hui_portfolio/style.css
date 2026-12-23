@@ -492,3 +492,14 @@ h1 span, h2 span { color: var(--green); text-shadow: 0 0 28px #b6ff4a26; }
   .network-project-image { min-height: 190px; }
   .network-project-image img { height: 200px; }
 }
+
+/* Keep all project cards visible */
+#projects .network-project {
+    opacity: 1;
+    transform: none;
+}
+
+/* Retain hover animation */
+#projects .network-project:hover {
+    transform: translateY(-6px);
+}
